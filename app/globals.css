@@ -1,26 +1,50 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Brand palette for a tailoring business: a richer royal navy (trust,
+ * precision), warm cream (softness, fabric), and three accent colors
+ * — gold, terracotta, teal — used across services and statuses so the
+ * site reads as colorful and modern rather than monochrome.
+ * Defined with Tailwind v4's CSS-first @theme so utilities like bg-navy-900,
+ * text-gold-500, border-cream-200 etc. are generated automatically.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-navy-950: #16255a;
+  --color-navy-900: #1f3373;
+  --color-navy-800: #2b4390;
+  --color-navy-700: #3a56ab;
+  --color-navy-600: #4d6cc7;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #faf5ea;
+  --color-cream-200: #f0e6d3;
+
+  --color-gold-400: #f0c869;
+  --color-gold-500: #e0a940;
+  --color-gold-600: #b8862b;
+
+  --color-terracotta-400: #e8916a;
+  --color-terracotta-500: #d9713f;
+  --color-terracotta-600: #b8562a;
+
+  --color-teal-400: #5fb8ab;
+  --color-teal-500: #35897c;
+  --color-teal-600: #266b60;
+
+  --color-ink-900: #1a1a1a;
+  --color-ink-700: #45454a;
+
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream-50);
+  color: var(--color-ink-900);
+}
+
+/* Smooth focus ring that reads well on both navy and cream backgrounds */
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 2px;
 }
